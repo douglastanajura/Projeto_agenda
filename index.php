@@ -1,5 +1,7 @@
 <?php
 include_once('./templates/header.php');
+/** @var array $contacts */
+/** @var string $BASE_URL */
 ?>
 
 <div class="container">
@@ -11,24 +13,25 @@ include_once('./templates/header.php');
 
     <?php if (count($contacts) > 0): ?>
     <table class="table" id="contacts-table">
-        <thead>
+        <thead class="thead-custom">
             <tr>
                 <th scope="col">#</th>
                 <th scope="col">Nome</th>
                 <th scope="col">Telefone</th>
-                <th scope="col">#</th>
+                <th scope="col"></th>
             </tr>
         </thead>
         <tbody>
             <?php foreach ($contacts as $contatos): ?>
             <tr>
-                <td scope="row"><?= $contatos['id'] ?></td>
+                <td class="id-style" scope="row"><?= $contatos['id'] ?></td>
                 <td scope="row"><?= $contatos['name'] ?></td>
                 <td scope="row"><?= $contatos['phone'] ?></td>
                 <td class="actions">
-                    <a href="#"><i class="fas fa-eye check-icon"></i></a>
+                    <a href="<?= $BASE_URL ?>show.php?id=<?= $contatos["id"] ?>"><i
+                            class="fas fa-eye check-icon"></i></a>
                     <a href="#"><i class="fas fa-edit edit-icon"></i></a>
-                    <button type="submit"><i class="fas fa-times delete-icon"></i></button>
+                    <button class="delete-btn" type="submit"><i class="fas fa-times delete-icon"></i></button>
                 </td>
             </tr>
             <?php endforeach; ?>

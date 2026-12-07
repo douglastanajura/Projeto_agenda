@@ -6,11 +6,26 @@ session_start();
 include_once __DIR__ . '/../config/conection.php';
 include_once __DIR__ . '/../config/url.php';
 
-$contacts = [];
+$id;
+if (!empty($_GET)) {
+    $id = $_GET["id"];
+}
+//RETORNA UM CONTATO
+if (!empty($id)) {
+    $query = "SELECT * FROM contacts WHERE id = :id";
+    $stmt = $conn->prepare($query);
+    $stmt->bindParam(":id", $id);
+    $stmt->execute();
 
-$query = "SELECT * FROM contacts";
-$stmt = $conn->prepare($query);
+    $contato = $stmt->fetch();
+} else {
+    //RETORNA TODOS OS CONTATOS
+    $contacts = [];
 
-$stmt->execute();
+    $query = "SELECT * FROM contacts";
+    $stmt = $conn->prepare($query);
 
-$contacts = $stmt->fetchAll();
+    $stmt->execute();
+
+    $contacts = $stmt->fetchAll();
+}

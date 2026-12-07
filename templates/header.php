@@ -38,8 +38,8 @@ if (isset($_SESSION["msg"])) {
             </a>
             <div>
                 <div class="navbar-nav">
-                    <a id="home-link active" href="<?= $BASE_URL ?>index.php" class="nav-link">Agenda</a>
-                    <a id="home-link active" href="<?= $BASE_URL ?>create.php" class="nav-link">Adicionar contato</a>
+                    <a id="home-link" href="<?= $BASE_URL ?>index.php" class="nav-link active">Agenda</a>
+                    <a id="home-link" href="<?= $BASE_URL ?>create.php" class="nav-link active">Adicionar contato</a>
                 </div>
             </div>
         </nav>
