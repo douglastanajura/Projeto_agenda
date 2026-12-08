@@ -2,30 +2,67 @@
 
 session_start();
 
+include_once('conection.php');
+include_once('url.php');
+/** @var string $BASE_URL */
 
-include_once __DIR__ . '/../config/conection.php';
-include_once __DIR__ . '/../config/url.php';
+$data = $_POST;
 
-$id;
-if (!empty($_GET)) {
-    $id = $_GET["id"];
-}
-//RETORNA UM CONTATO
-if (!empty($id)) {
-    $query = "SELECT * FROM contacts WHERE id = :id";
-    $stmt = $conn->prepare($query);
-    $stmt->bindParam(":id", $id);
-    $stmt->execute();
+//MODIFICAÇÕES DO BD
+if (!empty($data)) {
+    //CRIA
+    if ($data['type'] == 'create') {
+        $name = $data["name"];
+        $phone = $data["phone"];
+        $observations = $data["observations"];
 
-    $contato = $stmt->fetch();
+        $query = "INSERT INTO contacts (name, phone, observations) VALUES (:name,:phone,:observations)";
+
+        $stmt = $conn->prepare($query);
+
+        $stmt->bindParam(":name", $name);
+        $stmt->bindParam(":phone", $phone);
+        $stmt->bindParam(":observations", $observations);
+
+        try {
+            $stmt->execute();
+            $_SESSION["msg"] = "Contato criado com sucesso!";
+        } catch (PDOException $e) {
+            //erro na conexão
+            $error = $e->getMessage();
+            echo "ERRO: $error";
+        }
+    }
+
+    //Redireciona para home
+    header("location:" . $BASE_URL . "../index.php");
 } else {
-    //RETORNA TODOS OS CONTATOS
-    $contacts = [];
+    //SELEÇÃO DE DADOS
+    $id;
 
-    $query = "SELECT * FROM contacts";
-    $stmt = $conn->prepare($query);
+    if (!empty($_GET)) {
+        $id = $_GET["id"];
+    }
+    //RETORNA UM CONTATO
+    if (!empty($id)) {
+        $query = "SELECT * FROM contacts WHERE id = :id";
+        $stmt = $conn->prepare($query);
+        $stmt->bindParam(":id", $id);
+        $stmt->execute();
 
-    $stmt->execute();
+        $contato = $stmt->fetch();
+    } else {
+        //RETORNA TODOS OS CONTATOS
+        $contacts = [];
 
-    $contacts = $stmt->fetchAll();
+        $query = "SELECT * FROM contacts";
+        $stmt = $conn->prepare($query);
+
+        $stmt->execute();
+
+        $contacts = $stmt->fetchAll();
+    }
 }
+
+//FECHAR CONEÇÃO
+$conn = null;
