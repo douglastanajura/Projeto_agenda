@@ -17,14 +17,15 @@ include_once('templates/header.php');
         </div>
         <div class="form-group">
             <label for="phone">Telefone do contato:</label>
-            <input type="text" class="form-control" id="phone" name="phone" placeholder="Digite o telefone" required>
+            <input type="text" class="form-control" id="phone" name="phone" placeholder="Digite o telefone"
+                value="<?= $contato['phone'] ?>" required>
         </div>
-        <div class="form-group">
+        <div class=" form-group">
             <label for="observations">Observações:</label>
             <textarea type="text" class="form-control" name="observations" id="observations" rows="3"
-                placeholder="Insira as observações"></textarea>
+                placeholder="Insira as observações"><?= $contato['observations'] ?></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Atualizar</button>
+        <button type=" submit" class="btn btn-primary">Atualizar</button>
     </form>
 </div>
 

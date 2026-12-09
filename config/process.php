@@ -32,7 +32,49 @@ if (!empty($data)) {
             $error = $e->getMessage();
             echo "ERRO: $error";
         }
+    } else if ($data["type"] == "edit") {
+        //EDITA
+        $name = $data['name'];
+        $phone = $data['phone'];
+        $observations = $data['observations'];
+        $id = $data['id'];
+
+        $query = "UPDATE contacts SET name = :name, phone = :phone, observations = :observations WHERE id = :id;";
+
+        $stmt = $conn->prepare($query);
+
+        $stmt->bindParam(":name", $name);
+        $stmt->bindParam(":phone", $phone);
+        $stmt->bindParam(":observations", $observations);
+        $stmt->bindParam(":id", $id);
+
+        try {
+            $stmt->execute();
+            $_SESSION["msg"] = "Contato atualizado com sucesso!";
+        } catch (PDOException $e) {
+            //erro na conexão
+            $error = $e->getMessage();
+            echo "ERRO: $error";
+        }
+    } else if ($data["type"] == "delete") {
+        //DELETA
+        $id = $data['id'];
+
+        $query = "DELETE FROM contacts WHERE id = :id";
+
+        $stmt = $conn->prepare($query);
+        $stmt->bindParam(":id", $id);
+
+        try {
+            $stmt->execute();
+            $_SESSION["msg"] = "Contato excluído com sucesso!";
+        } catch (PDOException $e) {
+            //erro na conexão
+            $error = $e->getMessage();
+            echo "ERRO: $error";
+        }
     }
+
 
     //Redireciona para home
     header("location:" . $BASE_URL . "../index.php");

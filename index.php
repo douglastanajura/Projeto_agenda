@@ -32,7 +32,12 @@ include_once('./templates/header.php');
                             class="fas fa-eye check-icon"></i></a>
                     <a href="<?= $BASE_URL ?>edit.php?id=<?= $contatos["id"] ?>"><i
                             class="fas fa-edit edit-icon"></i></a>
-                    <button class="delete-btn" type="submit"><i class="fas fa-times delete-icon"></i></button>
+                    <form class="delete-form" action="<?= $BASE_URL ?>/config/process.php" method="post">
+                        <input type="hidden" name="type" value="delete">
+                        <input type="hidden" name="id" value=<?= $contatos['id'] ?>>
+                        <button class="delete-btn" name="btn_deletar" type="submit"><i
+                                class="fas fa-times delete-icon"></i></button>
+                    </form>
                 </td>
             </tr>
             <?php endforeach; ?>
